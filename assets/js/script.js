@@ -9,7 +9,8 @@ const SITE_CONFIG = {
   companyName: 'Transcore Logistics',
   email: 'operations.transcorelogistics@gmail.com',
   whatsappNumber: '919664874523', // Country code + primary number
-  formspreeEndpoint: '', // e.g. 'https://formspree.io/f/your-real-id'
+  appsScriptUrl:
+    'https://script.google.com/macros/s/AKfycbzSEVO-xUqjhZnKgA2ygcucWUbIakKd24R0nljyif6RqEXV3agMVyIpRjClfWW0Xn8F/exec',
 };
 
 /* ---------- Popover Polyfill (conditional) ---------- */
@@ -337,7 +338,7 @@ function buildMessage(heading, entries) {
   return lines.join('\n');
 }
 
-function renderStatusBox(form, title, description, subject, messageText) {
+function renderStatusBox(form, title, description, subject, messageText, isErrorFallback = false) {
   let box = form.querySelector('.form-status');
   if (!box) {
     box = document.createElement('div');
@@ -359,50 +360,98 @@ function renderStatusBox(form, title, description, subject, messageText) {
   const p = document.createElement('p');
   p.textContent = description;
 
-  const actions = document.createElement('div');
-  actions.className = 'form-status-actions';
+  box.append(h4, p);
 
-  const waLink = document.createElement('a');
-  waLink.href = waUrl;
-  waLink.target = '_blank';
-  waLink.rel = 'noopener noreferrer';
-  waLink.className = 'btn btn-whatsapp';
-  waLink.textContent = 'Send via WhatsApp';
+  if (messageText) {
+    const actions = document.createElement('div');
+    actions.className = 'form-status-actions';
 
-  const mailLink = document.createElement('a');
-  mailLink.href = mailtoUrl;
-  mailLink.className = 'btn btn-navy';
-  mailLink.textContent = 'Send via Email';
+    const waLink = document.createElement('a');
+    waLink.href = waUrl;
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.className = 'btn btn-whatsapp';
+    waLink.textContent = isErrorFallback ? 'Send via WhatsApp' : 'Also chat on WhatsApp';
+    actions.append(waLink);
 
-  actions.append(waLink, mailLink);
-  box.append(h4, p, actions);
+    if (isErrorFallback) {
+      const mailLink = document.createElement('a');
+      mailLink.href = mailtoUrl;
+      mailLink.className = 'btn btn-navy';
+      mailLink.textContent = 'Send via Email';
+      actions.append(mailLink);
+    }
+
+    box.append(actions);
+  }
+
   box.hidden = false;
   box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-async function handleStaticSubmit(form, subject, messageText, formData) {
+async function handleStaticSubmit(form, formType, subject, messageText, formData) {
   const submitBtn = form.querySelector('button[type="submit"]');
   const origText = submitBtn?.textContent;
 
-  if (SITE_CONFIG.formspreeEndpoint) {
+  // Build URL-encoded payload (CORS simple request — no preflight rejected by Apps Script)
+  const params = new URLSearchParams();
+  params.set('formType', formType);
+  for (const [k, v] of formData.entries()) {
+    params.append(k, String(v));
+  }
+
+  if (SITE_CONFIG.appsScriptUrl) {
     try {
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
       }
-      const res = await fetch(SITE_CONFIG.formspreeEndpoint, {
+
+      const res = await fetch(SITE_CONFIG.appsScriptUrl, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: formData,
+        body: params,
+        redirect: 'follow',
       });
-      if (res.ok) {
-        showToast('Submitted! Our team will reach out shortly.', 'success');
-        form.reset();
-        return;
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
       }
-      throw new Error('Submission failed');
+
+      const json = await res.json().catch(() => ({ ok: true }));
+      if (json && json.ok === false) {
+        throw new Error(json.error || 'Submission rejected');
+      }
+
+      form.reset();
+      if (formType === 'newsletter') {
+        showToast('Subscribed! Thank you for joining Transcore updates.', 'success');
+      } else {
+        renderStatusBox(
+          form,
+          'Submitted successfully!',
+          'We received your details and notified our dispatch team. Expect a response shortly.',
+          subject,
+          messageText,
+          false
+        );
+        showToast('Submitted! Our team will contact you shortly.', 'success');
+      }
+      return;
     } catch (_) {
-      showToast('Could not send automatically — use WhatsApp or Email below.', 'error');
+      if (formType === 'newsletter') {
+        showToast('Could not subscribe automatically — please try again shortly.', 'error');
+      } else {
+        renderStatusBox(
+          form,
+          'Could not send automatically',
+          'Please send your prepared details using WhatsApp or Email below so we do not miss your request.',
+          subject,
+          messageText,
+          true
+        );
+        showToast('Network issue — use WhatsApp or Email below.', 'error');
+      }
+      return;
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -416,7 +465,8 @@ async function handleStaticSubmit(form, subject, messageText, formData) {
     'Ready to send!',
     'Choose WhatsApp for the fastest response or Email to send your details to our team.',
     subject,
-    messageText
+    messageText,
+    true
   );
   showToast('Details prepared — choose WhatsApp or Email to send.', 'success');
 }
@@ -448,7 +498,7 @@ function initForms() {
       ['Cargo Description', data.cargoDescription],
       ['Special Requirements', data.specialRequirements],
     ]);
-    handleStaticSubmit(reqForm, `Quote Request - ${data.customerName}`, msg, fd);
+    handleStaticSubmit(reqForm, 'quote', `Quote Request - ${data.customerName}`, msg, fd);
   });
 
   // Contact form
@@ -469,7 +519,7 @@ function initForms() {
       ['Service Needed', data.service],
       ['Message', data.message],
     ]);
-    handleStaticSubmit(contactForm, `Inquiry - ${data.name}`, msg, fd);
+    handleStaticSubmit(contactForm, 'contact', `Inquiry - ${data.name}`, msg, fd);
   });
 
   // Career application form
@@ -493,6 +543,7 @@ function initForms() {
     ]);
     handleStaticSubmit(
       appForm,
+      'career',
       `Job Application: ${data.position} - ${data.fullName}`,
       msg,
       fd
@@ -507,13 +558,8 @@ function initForms() {
       newsletterForm.querySelector(':invalid')?.focus();
       return;
     }
-    const email = new FormData(newsletterForm).get('email_address');
-    const mailtoUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
-      'Newsletter Subscription'
-    )}&body=${encodeURIComponent(`Please subscribe ${email} to Transcore Logistics updates and offers.`)}`;
-    window.location.href = mailtoUrl;
-    showToast('Opening your email app to confirm subscription.', 'success');
-    newsletterForm.reset();
+    const fd = new FormData(newsletterForm);
+    handleStaticSubmit(newsletterForm, 'newsletter', 'Newsletter Subscription', '', fd);
   });
 }
 

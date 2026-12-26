@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/style.css?v=16">
-  <script src="./assets/js/script.js?v=7" defer></script>
+  <script src="./assets/js/script.js?v=8" defer></script>
 </head>
 
 <body id="top">
@@ -199,6 +199,7 @@
         </div>
 
         <form id="applicationForm" class="form-card reveal" data-validate aria-labelledby="apply-heading">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="visually-hidden">
           <div class="form-grid cols-2" style="margin-block-end: 1.1rem;">
             <div class="field">
               <label for="appName">Full Name <span class="req" aria-hidden="true">*</span></label>
@@ -257,7 +258,7 @@
             <div id="appMot-err" class="error-msg"><span role="img" aria-label="Error">&#9888;</span> Please share a short message about why you're applying.</div>
           </div>
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Prepare Application</button>
+            <button type="submit" class="btn btn-primary">Submit Application</button>
             <button type="reset" class="btn btn-outline">Reset</button>
           </div>
         </form>

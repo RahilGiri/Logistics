@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/style.css?v=16">
-  <script src="./assets/js/script.js?v=7" defer></script>
+  <script src="./assets/js/script.js?v=8" defer></script>
 </head>
 
 <body id="top">
@@ -118,6 +118,7 @@
         </div>
 
         <form id="contactForm" class="form-card reveal" data-validate aria-labelledby="contact-form-heading">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="visually-hidden">
           <h2 id="contact-form-heading" class="section-title" style="font-size:1.85rem; margin-block-end:0.35rem;">Send Us a Message</h2>
           <p class="section-lead" style="margin-block-end:1.5rem; font-size:0.98rem;">Prepare your message instantly and send it via WhatsApp or Email.</p>
 
@@ -164,7 +165,7 @@
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Prepare Message</button>
+            <button type="submit" class="btn btn-primary">Send Message</button>
             <button type="reset" class="btn btn-outline">Reset</button>
           </div>
         </form>
