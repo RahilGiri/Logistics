@@ -163,28 +163,6 @@ function initCounters() {
   counters.forEach((el) => io.observe(el));
 }
 
-/* ---------- Marquee Pause / Play Control (WCAG 2.2.2) ---------- */
-function initMarqueeControls() {
-  const btn = document.querySelector('[data-marquee-toggle]');
-  const viewport = document.querySelector('[data-marquee-viewport]');
-  if (!btn || !viewport) return;
-
-  const label = btn.querySelector('[data-label]');
-  const pauseIcon = btn.querySelector('[data-icon-pause]');
-  const playIcon = btn.querySelector('[data-icon-play]');
-
-  btn.addEventListener('click', () => {
-    const paused = viewport.classList.toggle('is-paused');
-    if (label) label.textContent = paused ? 'Play' : 'Pause';
-    btn.setAttribute(
-      'aria-label',
-      paused ? 'Play scrolling client list' : 'Pause scrolling client list'
-    );
-    if (pauseIcon) pauseIcon.toggleAttribute('hidden', paused);
-    if (playIcon) playIcon.toggleAttribute('hidden', !paused);
-  });
-}
-
 /* ---------- Accessible :user-invalid ARIA Sync + Fallback ---------- */
 function initFormAccessibility() {
   const forms = document.querySelectorAll('form[data-validate]');
@@ -579,7 +557,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initScrollReveal();
   initCounters();
-  initMarqueeControls();
   initFormAccessibility();
   initForms();
   initCareers();
