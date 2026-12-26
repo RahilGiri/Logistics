@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=14">
-  <script src="./assets/js/script.js?v=5" defer></script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=16">
+  <script src="./assets/js/script.js?v=7" defer></script>
 </head>
 
 <body id="top">
@@ -69,7 +69,7 @@
           <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our Network</span>
         </nav>
         <h1>Our Network</h1>
-        <p>Trusted by leading companies across diverse industries. We deliver reliable road freight solutions across 500+ cities nationwide.</p>
+        <p>Trusted by leading companies across four core industries, delivering dependable road freight across 500+ Indian cities.</p>
       </div>
     </section>
 
@@ -84,21 +84,60 @@
       </div>
     </section>
 
+    <!-- Featured Real Client Logos Grid -->
+    <section class="section section-surface" aria-labelledby="logos-heading">
+      <div class="container">
+        <div class="section-header center reveal">
+          <p class="eyebrow">Featured Brands</p>
+          <h2 id="logos-heading" class="section-title">Leading Enterprises We Support</h2>
+          <p class="section-lead">Spanning automotive manufacturing, energy infrastructure, FMCG distribution, and healthcare logistics.</p>
+        </div>
+
+        <div class="client-logo-grid reveal">
+          <div class="client-logo-tile"><img src="./assets/images/clients/tata-motors.png" alt="Tata Motors" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/mahindra.png" alt="Mahindra &amp; Mahindra" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/reliance.png" alt="Reliance Industries" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/indianoil.png" alt="Indian Oil Corporation" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/hul.png" alt="Hindustan Unilever" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/itc.png" alt="ITC Limited" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/sun-pharma.png" alt="Sun Pharma" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/cipla.png" alt="Cipla" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/lnt.png" alt="Larsen &amp; Toubro" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/maruti-suzuki.png" alt="Maruti Suzuki" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/britannia.png" alt="Britannia Industries" width="160" height="64"></div>
+          <div class="client-logo-tile"><img src="./assets/images/clients/dr-reddys.png" alt="Dr. Reddy's Laboratories" width="160" height="64"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Sector Directory -->
     <section class="section" aria-labelledby="sectors-heading">
       <div class="container">
         <div class="section-header center reveal">
-          <p class="eyebrow">Our Valued Clients</p>
+          <p class="eyebrow">Client Directory</p>
           <h2 id="sectors-heading" class="section-title">Industries We Serve</h2>
-          <p class="section-lead">Our commitment to dependable transit makes us a trusted logistics partner for India's core manufacturing and consumer sectors.</p>
+          <p class="section-lead">Filter by industry sector to browse our nationwide client portfolio.</p>
         </div>
 
-        <div class="grid-2" style="margin-block-end: 3.5rem;">
-          <article class="sector-card reveal">
+        <div class="filter-bar" role="group" aria-label="Filter clients by industry">
+          <button type="button" class="filter-btn" data-sector-filter="all" aria-pressed="true">All Sectors (40)</button>
+          <button type="button" class="filter-btn" data-sector-filter="fmcg" aria-pressed="false">Consumer Goods</button>
+          <button type="button" class="filter-btn" data-sector-filter="pharma" aria-pressed="false">Pharmaceutical</button>
+          <button type="button" class="filter-btn" data-sector-filter="auto" aria-pressed="false">Automotive</button>
+          <button type="button" class="filter-btn" data-sector-filter="energy" aria-pressed="false">Oil, Energy &amp; Infra</button>
+        </div>
+
+        <div class="grid-2">
+          <article class="sector-card reveal" data-sector-panel="fmcg">
             <div class="sector-header">
               <div class="card-icon-box navy">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
               </div>
-              <div><h3>Consumer Goods (FMCG)</h3><p>Leading brands in FMCG and consumer products</p></div>
+              <div class="sector-header-main">
+                <h3>Consumer Goods (FMCG)</h3>
+                <p>High-frequency retail &amp; packaged goods distribution</p>
+              </div>
+              <span class="sector-count">10 brands</span>
             </div>
             <div class="client-tags">
               <span class="client-tag">Hindustan Unilever (HUL)</span>
@@ -114,12 +153,16 @@
             </div>
           </article>
 
-          <article class="sector-card reveal">
+          <article class="sector-card reveal" data-sector-panel="pharma">
             <div class="sector-header">
               <div class="card-icon-box navy">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>
               </div>
-              <div><h3>Pharmaceutical</h3><p>Healthcare and pharmaceutical industry leaders</p></div>
+              <div class="sector-header-main">
+                <h3>Pharmaceutical</h3>
+                <p>Compliant healthcare &amp; temperature-sensitive cargo</p>
+              </div>
+              <span class="sector-count">10 brands</span>
             </div>
             <div class="client-tags">
               <span class="client-tag">Sun Pharmaceutical Industries</span>
@@ -135,12 +178,16 @@
             </div>
           </article>
 
-          <article class="sector-card reveal">
+          <article class="sector-card reveal" data-sector-panel="auto">
             <div class="sector-header">
               <div class="card-icon-box navy">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
               </div>
-              <div><h3>Automotive</h3><p>Major automotive manufacturers and suppliers</p></div>
+              <div class="sector-header-main">
+                <h3>Automotive</h3>
+                <p>OEM component &amp; assembly-line freight support</p>
+              </div>
+              <span class="sector-count">10 brands</span>
             </div>
             <div class="client-tags">
               <span class="client-tag">Maruti Suzuki India</span>
@@ -156,12 +203,16 @@
             </div>
           </article>
 
-          <article class="sector-card reveal">
+          <article class="sector-card reveal" data-sector-panel="energy">
             <div class="sector-header">
               <div class="card-icon-box navy">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
-              <div><h3>Oil, Energy &amp; Infrastructure</h3><p>Energy sector and infrastructure development</p></div>
+              <div class="sector-header-main">
+                <h3>Oil, Energy &amp; Infrastructure</h3>
+                <p>Heavy industrial, energy &amp; project cargo logistics</p>
+              </div>
+              <span class="sector-count">10 brands</span>
             </div>
             <div class="client-tags">
               <span class="client-tag">Indian Oil Corporation (IOCL)</span>
@@ -175,6 +226,40 @@
               <span class="client-tag">NTPC Limited</span>
               <span class="client-tag">Coal India Limited</span>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operating Hubs -->
+    <section class="section section-surface" aria-labelledby="hubs-heading">
+      <div class="container">
+        <div class="section-header center reveal">
+          <p class="eyebrow">Key Locations</p>
+          <h2 id="hubs-heading" class="section-title">Operating Hubs &amp; Corridors</h2>
+          <p class="section-lead">Coordinating regional dispatches and long-haul interstate freight across India.</p>
+        </div>
+
+        <div class="hub-grid" style="margin-block-end: 3.5rem;">
+          <article class="hub-card hq reveal">
+            <span class="badge orange">Head Office</span>
+            <h3>Vadodara, Gujarat</h3>
+            <p>Golden Chowkdi, Halol Road &mdash; primary dispatch and fleet administration hub.</p>
+          </article>
+          <article class="hub-card reveal">
+            <span class="badge">North Hub</span>
+            <h3>Delhi NCR</h3>
+            <p>Dedicated client coordination and northern corridor freight operations.</p>
+          </article>
+          <article class="hub-card reveal">
+            <span class="badge">Regional Hub</span>
+            <h3>Hisar, Haryana</h3>
+            <p>Industrial and interstate logistics support across northern states.</p>
+          </article>
+          <article class="hub-card reveal">
+            <span class="badge">Nationwide</span>
+            <h3>500+ Cities</h3>
+            <p>Connected road routes serving West, North, East, and South India.</p>
           </article>
         </div>
 

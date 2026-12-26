@@ -546,6 +546,23 @@ function initCareers() {
   });
 }
 
+/* ---------- Network Sector Filter ---------- */
+function initSectorFilters() {
+  const filterBtns = document.querySelectorAll('[data-sector-filter]');
+  const sectorCards = document.querySelectorAll('[data-sector-panel]');
+  if (!filterBtns.length || !sectorCards.length) return;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sector = btn.dataset.sectorFilter;
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      sectorCards.forEach((card) => {
+        card.hidden = sector !== 'all' && card.dataset.sectorPanel !== sector;
+      });
+    });
+  });
+}
+
 /* ---------- Dynamic Footer Year ---------- */
 function initYear() {
   document.querySelectorAll('[data-year]').forEach((el) => {
@@ -560,5 +577,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initFormAccessibility();
   initForms();
   initCareers();
+  initSectorFilters();
   initYear();
 });

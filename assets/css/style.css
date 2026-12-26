@@ -2023,3 +2023,455 @@ button {
     min-block-size: clamp(600px, 72vh, 780px);
   }
 }
+
+/* ==========================================================================
+   Enhanced Layouts — About, Services & Network Pages
+   (All solid brand colors, zero gradients, fully responsive)
+   ========================================================================== */
+
+/* ---------- About: Pillars (Mission / Vision / Philosophy) ---------- */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .pillar-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pillar-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-block-start: 4px solid var(--navy);
+  border-radius: var(--radius-sm);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar-card.accent-blue {
+  border-block-start-color: var(--blue);
+}
+
+.pillar-card.accent-orange {
+  border-block-start-color: var(--orange);
+}
+
+.pillar-num {
+  font-family: var(--ff-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-hover);
+}
+
+.pillar-card.accent-orange .pillar-num {
+  color: var(--orange-text);
+}
+
+.pillar-card h3 {
+  font-family: var(--ff-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+/* ---------- About: 3-Step Process Strip ---------- */
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 760px) {
+  .process-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.process-step {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.process-badge {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--blue);
+  color: var(--white);
+  font-family: var(--ff-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-block-end: 0.35rem;
+}
+
+.process-step h3 {
+  font-family: var(--ff-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ---------- About / Services: Clean Border-Left Feature Rows ---------- */
+.feature-row-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 2rem;
+}
+
+@media (min-width: 640px) {
+  .feature-row-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .feature-row-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature-row {
+  border-inline-start: 3px solid var(--blue);
+  padding-inline-start: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.feature-row.orange {
+  border-inline-start-color: var(--orange);
+}
+
+.feature-row h3 {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.feature-row p {
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+/* ---------- Services: Quick-Jump Anchor Bar ---------- */
+.service-jump {
+  background: var(--surface);
+  border-block-end: 1px solid var(--border);
+  padding-block: 1rem;
+}
+
+.service-jump-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: center;
+}
+
+.service-jump-list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 38px;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.service-jump-list a:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* ---------- Services: Alternating Visual Showcase Rows ---------- */
+.service-showcase-list {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.service-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
+@media (min-width: 820px) {
+  .service-showcase {
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: stretch;
+  }
+
+  .service-showcase.reverse .service-media {
+    order: 2;
+  }
+}
+
+.service-media {
+  position: relative;
+  background: var(--navy);
+  min-block-size: 230px;
+}
+
+.service-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 380px;
+  object-fit: cover;
+}
+
+.service-num-tag {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  padding: 0.3rem 0.65rem;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--ff-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  border-inline-start: 3px solid var(--orange);
+}
+
+.service-body {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  justify-content: center;
+}
+
+.service-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.service-body h3 {
+  font-family: var(--ff-display);
+  font-size: clamp(1.55rem, 1.8vw + 1rem, 2rem);
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+.service-body .check-list {
+  grid-template-columns: 1fr;
+  gap: 0.45rem 1.25rem;
+}
+
+@media (min-width: 520px) {
+  .service-body .check-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-block-start: 0.35rem;
+}
+
+/* ---------- Services: Responsive Comparison Table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.comparison-table {
+  inline-size: 100%;
+  min-inline-size: 640px;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.94rem;
+}
+
+.comparison-table th {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.1rem;
+  border-block-end: 3px solid var(--blue);
+}
+
+.comparison-table td {
+  padding: 0.9rem 1.1rem;
+  border-block-end: 1px solid var(--border);
+  color: var(--text);
+}
+
+.comparison-table tbody tr:nth-child(even) {
+  background: var(--surface);
+}
+
+.comparison-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.comparison-table td:first-child {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ---------- Network: Featured Real Logo Grid ---------- */
+.client-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+
+@media (min-width: 560px) {
+  .client-logo-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .client-logo-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  .client-logo-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.client-logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 92px;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+.client-logo-tile:hover {
+  border-color: var(--blue);
+}
+
+.client-logo-tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 60px;
+  object-fit: contain;
+}
+
+/* ---------- Network: Structured Sector Count Pill & Hub Grid ---------- */
+.sector-header-main {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.sector-count {
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .hub-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .hub-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hub-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-block-start: 4px solid var(--blue);
+  border-radius: var(--radius-sm);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.hub-card.hq {
+  border-block-start-color: var(--orange);
+}
+
+.hub-card h3 {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.hub-card .badge {
+  align-self: flex-start;
+}
+
+.hub-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+@media (max-width: 639px) {
+  .service-actions .btn {
+    inline-size: 100%;
+  }
+}

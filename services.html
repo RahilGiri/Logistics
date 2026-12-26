@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=14">
-  <script src="./assets/js/script.js?v=5" defer></script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=16">
+  <script src="./assets/js/script.js?v=7" defer></script>
 </head>
 
 <body id="top">
@@ -73,128 +73,263 @@
       </div>
     </section>
 
+    <!-- Quick Jump Bar -->
+    <nav class="service-jump" aria-label="Jump to service">
+      <div class="container">
+        <ul class="service-jump-list">
+          <li><a href="#ftl">01 &bull; FTL</a></li>
+          <li><a href="#ltl">02 &bull; LTL</a></li>
+          <li><a href="#express">03 &bull; Express Cargo</a></li>
+          <li><a href="#interstate">04 &bull; Interstate</a></li>
+          <li><a href="#lastmile">05 &bull; Last Mile</a></li>
+          <li><a href="#specialized">06 &bull; Specialized</a></li>
+          <li><a href="#compare">Compare Services</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Alternating Visual Service Showcases -->
     <section class="section" aria-labelledby="offer-heading">
       <div class="container">
         <div class="section-header center reveal">
           <p class="eyebrow">What We Offer</p>
           <h2 id="offer-heading" class="section-title">Comprehensive Logistics Solutions</h2>
-          <p class="section-lead">Choose the right service tier for your cargo volume, route distance, and delivery priority.</p>
+          <p class="section-lead">Each service is backed by experienced crews, transparent rates, and direct dispatch coordination.</p>
         </div>
 
-        <div class="grid-2">
-          <article class="card reveal" id="ftl">
-            <div class="card-top">
-              <div class="card-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-              <span class="card-num" aria-hidden="true">01</span>
+        <div class="service-showcase-list">
+          <article class="service-showcase reveal" id="ftl">
+            <div class="service-media">
+              <img src="./assets/images/project-1.jpg" alt="Full truckload highway freight transport" width="397" height="352">
+              <span class="service-num-tag">01</span>
             </div>
-            <h3>Full Truckload (FTL)</h3>
-            <p>Dedicated truckload services for large shipments with exclusive use of the entire vehicle. Ideal for businesses moving substantial cargo volumes.</p>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Exclusive vehicle allocation</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Direct point-to-point delivery</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Proactive dispatch status updates</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Flexible pickup scheduling</li>
-            </ul>
-            <div class="card-footer-link"><a href="index.html#quote" class="btn-link">Request FTL quote &rarr;</a></div>
+            <div class="service-body">
+              <div class="service-meta">
+                <span class="badge orange">Dedicated Vehicle</span>
+                <span class="badge">Best for Bulk Cargo</span>
+              </div>
+              <h3>Full Truckload (FTL)</h3>
+              <p>Exclusive truck allocation for large shipments moving directly from factory or warehouse to destination with minimal handling and faster transit times.</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Exclusive vehicle use</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Direct point-to-point delivery</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Proactive status updates</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Flexible pickup scheduling</li>
+              </ul>
+              <div class="service-actions">
+                <a href="index.html#quote" class="btn btn-primary">Request FTL Quote</a>
+                <a href="https://wa.me/919664874523?text=Hello%2C%20I%20need%20an%20FTL%20quote." target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Inquiry</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card reveal" id="ltl">
-            <div class="card-top">
-              <div class="card-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-              <span class="card-num" aria-hidden="true">02</span>
+          <article class="service-showcase reverse reveal" id="ltl">
+            <div class="service-media">
+              <img src="./assets/images/project-2.jpg" alt="Consolidated less than truckload logistics" width="397" height="352" loading="lazy">
+              <span class="service-num-tag">02</span>
             </div>
-            <h3>Less Than Truckload (LTL)</h3>
-            <p>Cost-effective transportation for smaller shipments by sharing truck space with other consignments. Great for moderate and recurring cargo volumes.</p>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Shared transportation costs</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Multiple pickup &amp; delivery points</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Safe consolidated shipping</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Flexible volume options</li>
-            </ul>
-            <div class="card-footer-link"><a href="index.html#quote" class="btn-link">Request LTL quote &rarr;</a></div>
+            <div class="service-body">
+              <div class="service-meta">
+                <span class="badge orange">Shared Space</span>
+                <span class="badge">Cost-Effective</span>
+              </div>
+              <h3>Less Than Truckload (LTL)</h3>
+              <p>Economical shipping for smaller or recurring consignments &mdash; pay only for the truck space you need while keeping reliable transit schedules.</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Shared transport costs</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Multiple pickup &amp; drop points</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Careful consolidation</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Flexible load volumes</li>
+              </ul>
+              <div class="service-actions">
+                <a href="index.html#quote" class="btn btn-primary">Request LTL Quote</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card reveal" id="express">
-            <div class="card-top">
-              <div class="card-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-              <span class="card-num" aria-hidden="true">03</span>
+          <article class="service-showcase reveal" id="express">
+            <div class="service-media">
+              <img src="./assets/images/project-3.jpg" alt="Express time-sensitive road cargo delivery" width="397" height="352" loading="lazy">
+              <span class="service-num-tag">03</span>
             </div>
-            <h3>Express Cargo</h3>
-            <p>Fast and secure delivery services for time-sensitive shipments with priority handling and committed delivery timelines.</p>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Priority loading &amp; dispatch</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Committed delivery windows</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>24/7 route monitoring</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Express documentation support</li>
-            </ul>
-            <div class="card-footer-link"><a href="index.html#quote" class="btn-link">Request express quote &rarr;</a></div>
+            <div class="service-body">
+              <div class="service-meta">
+                <span class="badge orange">Priority Dispatch</span>
+                <span class="badge">Time-Critical</span>
+              </div>
+              <h3>Express Cargo</h3>
+              <p>Fast, secure road freight engineered for urgent production deadlines and high-priority dispatches with continuous dispatch monitoring.</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Priority loading &amp; routing</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Committed delivery windows</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>24/7 route coordination</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Express documentation</li>
+              </ul>
+              <div class="service-actions">
+                <a href="index.html#quote" class="btn btn-primary">Book Express Cargo</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card reveal" id="interstate">
-            <div class="card-top">
-              <div class="card-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-              <span class="card-num" aria-hidden="true">04</span>
+          <article class="service-showcase reverse reveal" id="interstate">
+            <div class="service-media">
+              <img src="./assets/images/project-5.jpg" alt="Interstate long-haul transport corridors" width="397" height="352" loading="lazy">
+              <span class="service-num-tag">04</span>
             </div>
-            <h3>Interstate Transport</h3>
-            <p>Seamless cross-state transportation with optimized highway routing and comprehensive coverage connecting major industrial centers.</p>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Cross-state coverage across India</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Optimized long-haul corridors</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>E-way bill &amp; regulatory compliance</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Nationwide partner network</li>
-            </ul>
-            <div class="card-footer-link"><a href="index.html#quote" class="btn-link">Request interstate quote &rarr;</a></div>
+            <div class="service-body">
+              <div class="service-meta">
+                <span class="badge orange">Pan-India</span>
+                <span class="badge">500+ Cities</span>
+              </div>
+              <h3>Interstate Transport</h3>
+              <p>Seamless cross-state transportation linking Gujarat, Maharashtra, Delhi NCR, Haryana, South India, and major industrial corridors with full compliance.</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Cross-state highway network</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Optimized long-haul lanes</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>E-way bill compliance</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Reliable return-load planning</li>
+              </ul>
+              <div class="service-actions">
+                <a href="index.html#quote" class="btn btn-primary">Request Route Quote</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card reveal" id="lastmile">
-            <div class="card-top">
-              <div class="card-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-              <span class="card-num" aria-hidden="true">05</span>
+          <article class="service-showcase reveal" id="lastmile">
+            <div class="service-media">
+              <img src="./assets/images/project-4.jpg" alt="Last-mile urban distribution and delivery" width="397" height="352" loading="lazy">
+              <span class="service-num-tag">05</span>
             </div>
-            <h3>Last Mile &amp; Distribution</h3>
-            <p>Final delivery services from warehouses and distribution hubs directly to end recipients safely and on schedule.</p>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Door-to-door final delivery</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Customer arrival notifications</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Signed proof of delivery (POD)</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Flexible delivery slots</li>
-            </ul>
-            <div class="card-footer-link"><a href="index.html#quote" class="btn-link">Request distribution quote &rarr;</a></div>
+            <div class="service-body">
+              <div class="service-meta">
+                <span class="badge orange">Door-to-Door</span>
+                <span class="badge">POD Included</span>
+              </div>
+              <h3>Last Mile &amp; Distribution</h3>
+              <p>Final delivery services connecting warehouses and regional hubs directly to distributors, retail outlets, and end recipients safely and on schedule.</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Door-to-door final delivery</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Arrival coordination calls</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Signed proof of delivery</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Flexible delivery slots</li>
+              </ul>
+              <div class="service-actions">
+                <a href="index.html#quote" class="btn btn-primary">Request Distribution Quote</a>
+              </div>
+            </div>
           </article>
 
-          <article class="card reveal" id="specialized">
-            <div class="card-top">
-              <div class="card-icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-              <span class="card-num" aria-hidden="true">06</span>
+          <article class="service-showcase reverse reveal" id="specialized">
+            <div class="service-media">
+              <img src="./assets/images/project-6.jpg" alt="Specialized heavy and temperature-sensitive cargo" width="397" height="352" loading="lazy">
+              <span class="service-num-tag">06</span>
             </div>
-            <h3>Specialized Cargo</h3>
-            <p>Custom transport solutions for fragile, oversized, hazardous, or temperature-sensitive industrial cargo.</p>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Temperature-controlled vehicles</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Compliant hazardous cargo handling</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Protective securing for fragile goods</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Flatbed &amp; heavy-duty equipment</li>
-            </ul>
-            <div class="card-footer-link"><a href="index.html#quote" class="btn-link">Request specialized quote &rarr;</a></div>
+            <div class="service-body">
+              <div class="service-meta">
+                <span class="badge orange">Custom Handling</span>
+                <span class="badge">Heavy / Fragile / Cold</span>
+              </div>
+              <h3>Specialized Cargo</h3>
+              <p>Tailored equipment and trained handling crews for oversized machinery, fragile components, hazardous goods, and temperature-sensitive shipments.</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Temperature-controlled trucks</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Compliant hazardous handling</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Protective fragile securing</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Flatbed &amp; heavy-duty trailers</li>
+              </ul>
+              <div class="service-actions">
+                <a href="index.html#quote" class="btn btn-primary">Discuss Custom Cargo</a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-surface" aria-labelledby="excellence-heading">
+    <!-- Comparison Table -->
+    <section class="section section-surface" id="compare" aria-labelledby="compare-heading">
       <div class="container">
         <div class="section-header center reveal">
-          <p class="eyebrow">Why Choose Us</p>
-          <h2 id="excellence-heading" class="section-title">Service Excellence</h2>
+          <p class="eyebrow">Quick Comparison</p>
+          <h2 id="compare-heading" class="section-title">Choose the Right Service</h2>
+          <p class="section-lead">Compare allocation, ideal load size, and transit speed at a glance.</p>
         </div>
 
-        <div class="grid-3" style="margin-block-end: 3.5rem;">
-          <article class="card reveal"><h3>Safe &amp; Secure</h3><p>Comprehensive insurance support and disciplined handling protocols protect your cargo end to end.</p></article>
-          <article class="card reveal"><h3>Cost-Effective</h3><p>Competitive rates without compromising quality, driven by efficient route planning and load balancing.</p></article>
-          <article class="card reveal"><h3>Fast Delivery</h3><p>Streamlined dispatch and highway corridors ensure timely deliveries including urgent express runs.</p></article>
-          <article class="card reveal"><h3>Nationwide Coverage</h3><p>Connected transport operations serving over 500 cities and major industrial hubs across India.</p></article>
-          <article class="card reveal"><h3>Direct Dispatch Updates</h3><p>Stay informed via phone or WhatsApp with proactive milestone updates from pickup to drop-off.</p></article>
-          <article class="card reveal"><h3>24/7 Support</h3><p>Round-the-clock operations coordination ready to handle inquiries, changes, and urgent dispatches.</p></article>
+        <div class="table-wrap reveal">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col">Best For</th>
+                <th scope="col">Vehicle Allocation</th>
+                <th scope="col">Transit Priority</th>
+                <th scope="col">Coverage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Full Truckload (FTL)</td>
+                <td>Bulk &amp; industrial plant loads</td>
+                <td>Dedicated full truck</td>
+                <td>Fast &amp; direct</td>
+                <td>Pan-India</td>
+              </tr>
+              <tr>
+                <td>Less Than Truckload (LTL)</td>
+                <td>Small &amp; medium consignments</td>
+                <td>Shared space</td>
+                <td>Scheduled</td>
+                <td>Major hubs &amp; cities</td>
+              </tr>
+              <tr>
+                <td>Express Cargo</td>
+                <td>Urgent, time-critical deliveries</td>
+                <td>Priority vehicle</td>
+                <td>Highest priority</td>
+                <td>Direct lanes</td>
+              </tr>
+              <tr>
+                <td>Interstate Transport</td>
+                <td>Multi-state supply chains</td>
+                <td>FTL or LTL</td>
+                <td>Route-optimized</td>
+                <td>500+ cities</td>
+              </tr>
+              <tr>
+                <td>Last Mile &amp; Distribution</td>
+                <td>Hub-to-door final delivery</td>
+                <td>Regional / local fleet</td>
+                <td>Slot-based</td>
+                <td>Urban &amp; regional</td>
+              </tr>
+              <tr>
+                <td>Specialized Cargo</td>
+                <td>Heavy, fragile, or cold chain</td>
+                <td>Custom trailer / reefer</td>
+                <td>Planned escort</td>
+                <td>Pan-India</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Excellence + CTA -->
+    <section class="section" aria-labelledby="excellence-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Why Choose Us</p>
+          <h2 id="excellence-heading" class="section-title">Built Around Service Excellence</h2>
+        </div>
+
+        <div class="feature-row-grid" style="margin-block-end: 3.5rem;">
+          <article class="feature-row orange reveal"><h3>Safe &amp; Secure</h3><p>Insurance support and disciplined handling protect your cargo from loading to unloading.</p></article>
+          <article class="feature-row reveal"><h3>Cost-Effective</h3><p>Competitive rates driven by smart route planning and load balancing across corridors.</p></article>
+          <article class="feature-row orange reveal"><h3>Fast Delivery</h3><p>Direct highway movement with express dispatch options for urgent schedules.</p></article>
+          <article class="feature-row reveal"><h3>Nationwide Coverage</h3><p>Connected road transport network serving 500+ cities across India.</p></article>
+          <article class="feature-row orange reveal"><h3>Direct Dispatch Updates</h3><p>Milestone updates via phone or WhatsApp throughout every trip.</p></article>
+          <article class="feature-row reveal"><h3>24/7 Support</h3><p>Responsive operations team ready around the clock for inquiries and urgent runs.</p></article>
         </div>
 
         <div class="cta-band reveal">
